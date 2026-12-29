@@ -4,8 +4,6 @@
 
 Reputation Sandbox is an AI-powered message simulation engine designed to help you identify hidden risks and opportunities in your communications. By leveraging a multi-persona analysis framework, the application predicts how different key audiences—from skeptics to HR managers—will react to your words.
 
-![Project Preview](file:///Users/abhisheksinha/.gemini/antigravity/brain/62ea736b-2166-4f0f-a6bf-79b8dca2d7d6/composer_and_landing_page_1773821892411.png)
-
 ![ReputationSandbox Architecture](docs/architecture.svg)
 
 <details>
@@ -42,13 +40,13 @@ flowchart TB
 
 ## 🚀 Tech Stack
 
-- **Frontend**: React 18, Vite, TypeScript
-- **Styling**: Tailwind CSS (Custom Glassmorphism Utilities)
+- **Frontend**: React 18, Vite, TypeScript (`tsconfig.app.json`, `tsconfig.node.json`)
+- **Styling**: Tailwind CSS (`tailwind.config.js`, `postcss.config.js`)
 - **State Management**: Zustand
 - **Icons**: Lucide React
 - **Data Visualization**: Recharts (Dynamic Radar Charts)
 - **AI Engine**: Groq LPU™ (Llama 3 70B via `groq-sdk`)
-- **Database**: Supabase (Analysis History Tracking)
+- **Database**: Supabase (`supabase/` — Analysis History Tracking)
 
 ## 🛠️ Getting Started
 
@@ -72,16 +70,27 @@ flowchart TB
 
 3. **Configure Environment Variables**:
    Create a `.env` file in the root directory:
-   ```env
-   VITE_GROQ_API_KEY=your_groq_api_key_here
-   VITE_SUPABASE_URL=your_supabase_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
+
+   | Variable | Required | Example Value | Description |
+   | :--- | :--- | :--- | :--- |
+   | `VITE_GROQ_API_KEY` | Yes | `gsk_your_groq_api_key_here` | Groq API key used by `groq-sdk` for multi-persona LLM inference |
+   | `VITE_SUPABASE_URL` | Optional | `https://your-project.supabase.co` | Supabase project URL for storing analysis history |
+   | `VITE_SUPABASE_ANON_KEY` | Optional | `your_supabase_anon_key` | Supabase anonymous/public key |
 
 4. **Launch Development Server**:
    ```bash
    npm run dev
    ```
+
+### Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the production bundle (`vite build`) |
+| `npm run preview` | Preview the production build locally (`vite preview`) |
+| `npm run lint` | Run ESLint across the repository (`eslint .`) |
+| `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit -p tsconfig.app.json`) |
 
 ## 📊 Methodology
 
@@ -89,7 +98,7 @@ The "Sandbox" uses an orchestrated prompting strategy. Your input is dispatched 
 
 ## ⚖️ License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+MIT License (add a `LICENSE` file to the repository root if distributing publicly).
 
 ---
 *Built with ❤️ for effective communication.*
