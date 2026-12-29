@@ -6,6 +6,9 @@ Reputation Sandbox is an AI-powered message simulation engine designed to help y
 
 ![Project Preview](file:///Users/abhisheksinha/.gemini/antigravity/brain/62ea736b-2166-4f0f-a6bf-79b8dca2d7d6/composer_and_landing_page_1773821892411.png)
 
+
+![ReputationSandbox Architecture](docs/architecture.svg)
+
 ## ✨ Features
 
 - **Premium UI/UX**: A state-of-the-art glassmorphic design system with smooth micro-animations and staggered entries.
