@@ -6,8 +6,29 @@ Reputation Sandbox is an AI-powered message simulation engine designed to help y
 
 ![Project Preview](file:///Users/abhisheksinha/.gemini/antigravity/brain/62ea736b-2166-4f0f-a6bf-79b8dca2d7d6/composer_and_landing_page_1773821892411.png)
 
-
 ![ReputationSandbox Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (TypeScript/CSS)"]
+        UI["package.json, index.html"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["HeatmapPanel, PersonaCard"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["React, Supabase"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## ✨ Features
 
