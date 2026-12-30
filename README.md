@@ -4,29 +4,15 @@
 
 Reputation Sandbox is an AI-powered message simulation engine designed to help you identify hidden risks and opportunities in your communications. By leveraging a multi-persona analysis framework, the application predicts how different key audiences—from skeptics to HR managers—will react to your words.
 
-![ReputationSandbox Architecture](docs/architecture.svg)
-
-<details>
-<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
-
 ```mermaid
-flowchart TB
-    subgraph Entry["1. Entry & Interface (TypeScript/CSS)"]
-        UI["package.json, index.html"]
-    end
-    subgraph Core["2. Audited Code Modules"]
-        Logic["HeatmapPanel, PersonaCard"]
-    end
-    subgraph Data["3. State, Assets & Integrations"]
-        Store["React, Supabase"]
-        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
-    end
-    UI -->|"Invokes / Events"| Logic
-    Logic -->|"Reads / Writes"| Store
-    Logic -.->|"Audit Finding"| Audit
+flowchart LR
+    Msg["Message"] --> Orch["Orchestrator<br/>agents/orchestrator.ts"]
+    Orch -->|"in parallel"| P1["Skeptic"] & P2["Enthusiast"] & P3["HR Manager"] & P4["Stranger"]
+    P1 & P2 & P3 & P4 --> Groq["Groq API<br/>Llama 3.3 70B"]
+    Groq --> Score["Scores and average risk"]
+    Score --> UI["Results dashboard"]
+    Score --> DB[("Supabase<br/>analyses table")]
 ```
-
-</details>
 
 ## ✨ Features
 
